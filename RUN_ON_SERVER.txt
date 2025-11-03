@@ -1,0 +1,94 @@
+# Commands to Run After Uploading flask_ai to Your Server
+
+## Step 1: SSH into Your Server
+```bash
+ssh your-username@agridph.com
+```
+
+## Step 2: Navigate to the flask_ai Folder
+```bash
+cd /path/to/flask_ai
+# Replace with your actual path, e.g. /var/www/flask_ai or /home/user/flask_ai
+```
+
+## Step 3: Check Files are Uploaded
+```bash
+ls -la
+# Should see: app.py, requirements.txt, model/ folder with your 3 PKL files
+```
+
+## Step 4: Create Virtual Environment
+```bash
+python3 -m venv venv
+```
+
+## Step 5: Activate Virtual Environment
+```bash
+source venv/bin/activate
+# You should see (venv) at the start of your terminal prompt
+```
+
+## Step 6: Install Dependencies
+```bash
+pip install -r requirements.txt
+# This will install Flask, gunicorn, joblib, numpy, pandas, etc.
+```
+
+## Step 7: Test It Works
+```bash
+python app.py
+# Should see: "Starting Flask AI Server on http://localhost:5002"
+# If it works, press Ctrl+C to stop it
+```
+
+## Step 8: Run in Background with Gunicorn (Production)
+```bash
+# Kill any previous instance
+pkill -f "gunicorn"
+
+# Start in background
+gunicorn -c gunicorn_config.py app:app > flask.log 2>&1 &
+
+# Or use nohup to keep running after disconnecting
+nohup gunicorn -c gunicorn_config.py app:app > flask.log 2>&1 &
+```
+
+## Step 9: Verify It's Running
+```bash
+# Check if process is running
+ps aux | grep gunicorn
+
+# Check if port is listening
+netstat -tulpn | grep 5002
+
+# Test the health endpoint
+curl http://localhost:5002/health
+# Should return: {"status": "healthy", "model_count": 3, ...}
+```
+
+## Step 10: Test from Your App
+Open your Vue app and search for products. Check browser console for "🤖 AI MODEL USED"
+
+## Useful Commands
+
+### View Logs
+```bash
+tail -f flask.log
+```
+
+### Stop the Service
+```bash
+pkill -f "gunicorn"
+```
+
+### Restart the Service
+```bash
+pkill -f "gunicorn"
+nohup gunicorn -c gunicorn_config.py app:app > flask.log 2>&1 &
+```
+
+### Check Status
+```bash
+curl http://localhost:5002/health
+```
+

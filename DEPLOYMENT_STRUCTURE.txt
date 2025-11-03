@@ -1,0 +1,32 @@
+# Recommended Server Structure
+
+your-server/
+├── api/                           # Your PHP API files
+│   ├── login.php
+│   ├── get_searchResult.php
+│   └── ... (all PHP files)
+│
+└── flask_ai/                      # Python AI service (separate)
+    ├── app.py
+    ├── requirements.txt
+    ├── gunicorn_config.py
+    ├── model/
+    │   ├── data.pkl
+    │   ├── hybrid_similarity.pkl
+    │   └── scaled_df.pkl
+    └── venv/                       # Virtual environment
+
+## Why Separate?
+
+✓ Different servers (PHP via Apache/Nginx, Python via Gunicorn)
+✓ Different ports (PHP on 80/443, Python on 5002)
+✓ Easier to manage permissions
+✓ Can run Python in background independently
+✓ No risk of exposing Python files through web server
+
+## Typical Deployment
+
+1. Upload to: /var/www/agrid-api/ (or your API location)
+2. AI service at: /var/www/agrid-ai/ or /opt/agrid-ai/
+3. Python runs as separate service in background
+

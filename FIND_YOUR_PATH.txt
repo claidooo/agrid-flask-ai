@@ -1,0 +1,66 @@
+# How to Find Your Server Path
+
+## Method 1: Check from cPanel
+
+1. Login to cPanel
+2. Go to File Manager
+3. You'll see the path at the top like: /home/username/
+4. Your API files are probably in: /home/username/public_html/api/
+
+## Method 2: Check from SSH
+
+```bash
+# SSH into your server
+ssh your-username@agridph.com
+
+# Find where your API files are
+find /home -name "login.php" -o -name "config.php" 2>/dev/null | head -5
+
+# Common locations
+ls -la /home/username/public_html/
+ls -la /home/username/public_html/api/
+```
+
+## Method 3: Check Current Directory in PHP
+
+Create a test file in your API folder:
+
+test_path.php:
+<?php
+echo "Current path: " . __DIR__;
+
+Then access it in browser: https://agridph.com/api/test_path.php
+```
+
+## Typical Hosting Structures
+
+### cPanel/Shared Hosting:
+```
+/home/username/
+├── public_html/          # Web accessible
+│   ├── api/              # Your PHP files
+│   └── flask_ai/         # Upload here (same level as api/)
+```
+
+### VPS with Apache/Nginx:
+```
+/var/www/
+├── html/
+│   ├── api/              # Your PHP files
+│   └── flask_ai/         # Upload here
+```
+
+## Quick Commands After SSH
+
+```bash
+# Find your API directory
+find /home -name "login.php" 2>/dev/null
+
+# Find where to upload flask_ai (should be same level as api folder)
+# If API is at: /home/username/public_html/api/
+# Then upload to: /home/username/public_html/flask_ai/
+
+# Check file permissions
+ls -la /path/to/flask_ai/
+```
+
